@@ -1,0 +1,127 @@
+Welcome to the mytool wiki!
+
+パッケージのインストール
+
+    #apache
+    最初からインストール済
+    
+    #php
+    sudo yum -y install php php-mbstring php-mysql php-pdo php-gd php-xml
+    
+    sudo vi /etc/php.ini
+    ; expose_php = On
+    expose_php = Off
+    
+    sudo service httpd restart
+    
+    cd /var/www/html
+    適当にphpファイル作って動く事を確認
+    
+    # mysql
+    sudo yum -y install mysql-server
+    
+    sudo service mysqld start
+    sudo chkconfig mysqld on
+
+mysqlの設定
+
+    mysql -uroot -p
+    
+    set PASSWORD for root@localhost=PASSWORD('パスワード');
+    FLUSH PRIVILEGES;
+    
+    #本番用DB（環境に応じて）
+    create database mytool;
+    #開発用DB（環境に応じて）
+    create database mytool_dev;
+    #テスト用DB（環境に応じて）
+    create database mytool_test;
+    create user user_mytool identified by 'パスワード';
+    
+    GRANT ALL PRIVILEGES ON mytool.* TO user_mytool@localhost identified by 'パスワード';
+    GRANT ALL PRIVILEGES ON mytool_dev.* TO user_mytool@localhost identified by 'パスワード';
+    GRANT ALL PRIVILEGES ON mytool_test.* TO user_mytool@localhost identified by 'パスワード';
+    FLUSH PRIVILEGES;
+
+fuelphpのインストール
+
+    curl get.fuelphp.com/oil | sh
+ 
+    sudo mkdir  -p /var/git
+    sudo chwon 自分 /var/git
+    
+    cd ~/
+    curl -L -O https://github.com/tkawai9999/mytool/archive/master.zip
+    unzip master.zip
+    cp -r mytool-master /var/git/mytool
+     
+    cd /var/git/tmp/mytool
+    php composer.phar update
+
+fuephpの設定
+
+    #Timezone
+    cd /var/git/mytool
+    vi fuel/core/config/config.php
+        'default_timezone'   => 'Asia/Tokyo',
+
+    #権限
+    chmod 777 fuel/app/logs
+    chmod 777 fuel/app/tmp
+    chmod 777 fuel/app/cache
+
+    #db環境の設定
+    cp fuel/app/config/production/db.php.default fuel/app/config/production/db.php
+    cp fuel/app/config/development/db.php.default fuel/app/config/development/db.php
+    cp fuel/app/config/test/db.php.default fuel/app/config/test/db.php 
+    vi fuel/app/config/production/db.php
+    vi fuel/app/config/development/db.php
+    vi fuel/app/config/test/db.php
+    環境に合わせて値を修正
+
+apache設定(SetEnvは本番の場合にコメントを外す（デフォルトは開発、testは画面を動かさないのでなし）
+
+    sudo ln -s /var/git/mytool/public /var/www/html/mytool
+    
+    sudo vi /etc/httpd/conf.d/mytool.conf
+    <Directory "/var/www/html/mytool">
+        AllowOverride All
+        #SetEnv FUEL_ENV production
+    </Directory>
+    
+    sudo service httpd restart
+
+DBデータの初期設定
+
+    #テーブル作成(環境に合わせて実行）
+    oil refine migrate 
+    FUEL_ENV=test oil refine migrate
+    FUEL_ENV=production oil refine migrate
+
+    #auth系のテーブル作成(環境に合わせて実行。testは不要）
+    oil refine migrate --packages=auth
+    FUEL_ENV=production oil refine migrate --packages=auth
+
+    #初期データ登録(環境に合わせて実行testはたぶんいらない）
+    php oil refine seed
+    FUEL_ENV=production oil refine seed
+
+    #ユーザの作成(環境に合わせて実行）
+    vi fuel/app/tasks/inituser.php
+    作成したいユーザを編集する（group=100は管理者、group=1は一般ユーザ）。
+    php oil refine InitUser
+    FUEL_ENV=production oil refine InitUser
+
+    画面アクセス確認後、画面からパスワードは変更
+
+
+確認
+* phpunit
+<pre>
+cd /var/git/mytool/
+oil test --group=All
+</pre>
+* 画面
+http://サーバ/mytool/
+※画面でCrypto key errorが出た場合は、crypt.phpを作成し画面の内容を以下ファイルに貼り付ける
+    vi fuel/app/config/crypt.php

@@ -6,7 +6,7 @@ Welcome to the mytool wiki!
     最初からインストール済
     
     #php
-    sudo yum -y install php php-mbstring php-mysql php-pdo php-gd php-xml
+    sudo yum -y install php php-mbstring php-pdo php-gd php-xml
     
     sudo vi /etc/php.ini
     ; expose_php = On
@@ -35,6 +35,7 @@ mysqlのインストール
     sudo yum -y install mysql-devel
     sudo yum -y install mysql-server
     sudo yum -y install mysql-utilities
+    sudo yum -y install php-mysql
     
     # mysqlデーモンの起動
     sudo service mysqld start
@@ -67,15 +68,17 @@ fuelphpのインストール
     curl get.fuelphp.com/oil | sh
  
     sudo mkdir  -p /var/git
-    sudo chwon 自分 /var/git
+    sudo chown 自分 /var/git
     
     cd ~/
     curl -L -O https://github.com/tkawai9999/mytool/archive/master.zip
     unzip master.zip
-    cp -r mytool-master /var/git/mytool
+    mv mytool-master /var/git/mytool
      
-    cd /var/git/tmp/mytool
+    cd /var/git/mytool
     php composer.phar update
+    ※git hubのエラーの場合は、githubアカウントがあれば、出力されているURLにアクセス、トークンを発行・設定することで続行可能
+    （一度設定すればそのサーバではok。逆に新しい環境だとトークン聞かれるので都度発行が必要そう。トークンは作成時に一度画面出力されるだけでその後確認は不可っぽい）
 
 fuephpの設定
 
@@ -84,10 +87,8 @@ fuephpの設定
     vi fuel/core/config/config.php
         'default_timezone'   => 'Asia/Tokyo',
 
-    #権限
-    chmod 777 fuel/app/logs
-    chmod 777 fuel/app/tmp
-    chmod 777 fuel/app/cache
+    #書き込み権限
+    php oil refine install
 
     #db環境の設定
     cp fuel/app/config/production/db.php.default fuel/app/config/production/db.php
@@ -116,7 +117,8 @@ DBデータの初期設定
     oil refine migrate 
     FUEL_ENV=test oil refine migrate
     FUEL_ENV=production oil refine migrate
-
+    ※could not find driverエラーになった場合は、php-mysqlがちゃんと入っているか確認
+    
     #auth系のテーブル作成(環境に合わせて実行。testは不要）
     oil refine migrate --packages=auth
     FUEL_ENV=production oil refine migrate --packages=auth
@@ -131,9 +133,6 @@ DBデータの初期設定
     php oil refine InitUser
     FUEL_ENV=production oil refine InitUser
 
-    画面アクセス確認後、画面からパスワードは変更
-
-
 確認
 * phpunit
 <pre>
@@ -142,5 +141,6 @@ oil test --group=All
 </pre>
 * 画面
 http://サーバ/mytool/
+※could not find driverエラーになった場合は、apache再起動してみる
 ※画面でCrypto key errorが出た場合は、crypt.phpを作成し画面の内容を以下ファイルに貼り付ける
     vi fuel/app/config/crypt.php

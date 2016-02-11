@@ -17,11 +17,33 @@ Welcome to the mytool wiki!
     cd /var/www/html
     適当にphpファイル作って動く事を確認
     
-    # mysql
+mysqlのインストール
+
+    #インストール
     sudo yum -y install mysql-server
+        
+    # Error: Nothing to do の場合は、以下実施（そのままmariadb使ってもいい気もするが一応）
+    #mariadbアンインストール
+    yum list installed | grep maria
+    例）mariadb-libs.x86_64              1:5.5.35-3.el7                        @anacond 
+    入っていればアンインストール
+    sudo yum -y remove mariadb-libs
+    # MySQL公式リポジトリファイルをインストール
+    sudo yum -y install http://dev.mysql.com/get/mysql-community-release-el7-5.noarch.rpm
+    # MySQLインストール
+    sudo yum -y install mysql
+    sudo yum -y install mysql-devel
+    sudo yum -y install mysql-server
+    sudo yum -y install mysql-utilities
     
+    # mysqlデーモンの起動
     sudo service mysqld start
+    
+    # 自動起動設定
     sudo chkconfig mysqld on
+    
+    # DB初期設定
+    /usr/bin/mysql_secure_installation
 
 mysqlの設定
 

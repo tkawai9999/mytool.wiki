@@ -142,8 +142,13 @@ DBデータの初期設定
 cd /var/git/mytool/
 oil test --group=All
 </pre>
+
 * 画面
+<pre>
 http://サーバ/mytool/
+</pre>
 ※could not find driverエラーになった場合は、apache再起動してみる
 ※画面でCrypto key errorが出た場合は、crypt.phpを作成し画面の内容を以下ファイルに貼り付ける
-    vi fuel/app/config/crypt.php
+<pre>
+vi fuel/app/config/crypt.php
+</pre>

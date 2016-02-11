@@ -99,7 +99,7 @@ fuephpの設定
     vi fuel/app/config/test/db.php
     環境に合わせて値を修正
 
-apache設定(SetEnvは本番の場合にコメントを外す（デフォルトは開発、testは画面を動かさないのでなし）
+apache設定
 
     sudo ln -s /var/git/mytool/public /var/www/html/mytool
     
@@ -108,6 +108,7 @@ apache設定(SetEnvは本番の場合にコメントを外す（デフォルト�
         AllowOverride All
         #SetEnv FUEL_ENV production
     </Directory>
+    ※SetEnvは本番の場合にコメントを外す（デフォルトは開発、testは画面を動かさないのでなし）
     
     sudo service httpd restart
 

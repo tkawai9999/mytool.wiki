@@ -42,7 +42,7 @@ mysqlのインストール
     # 自動起動設定
     sudo chkconfig mysqld on
     
-    # DB初期設定
+    # DB初期設定（全てyes)
     /usr/bin/mysql_secure_installation
 
 mysqlの設定

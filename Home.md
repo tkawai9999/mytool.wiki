@@ -48,10 +48,7 @@ mysqlのインストール
 mysqlの設定
 
     mysql -uroot -p
-    
-    set PASSWORD for root@localhost=PASSWORD('パスワード');
-    FLUSH PRIVILEGES;
-    
+        
     #本番用DB（環境に応じて）
     create database mytool;
     #開発用DB（環境に応じて）

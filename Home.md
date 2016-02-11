@@ -124,9 +124,11 @@ DBデータの初期設定
     oil refine migrate --packages=auth
     FUEL_ENV=production oil refine migrate --packages=auth
 
-    #初期データ登録(環境に合わせて実行testはたぶんいらない）
+    #初期データ登録(環境に合わせて実行）
     php oil refine seed
     FUEL_ENV=production oil refine seed
+    FUEL_ENV=test php oil refine seed
+    ※テストも実行（初期データがないとテストでエラーになるので）
 
     #ユーザの作成(環境に合わせて実行）
     vi fuel/app/tasks/inituser.php

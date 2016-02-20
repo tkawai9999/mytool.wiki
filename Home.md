@@ -70,11 +70,20 @@ fuelphpのインストール
     sudo mkdir  -p /var/git
     sudo chown 自分 /var/git
     
+    #ソースのダウンロード１（自分用）
+    cd /var/git 
+    git clone git@github.com:tkawai9999/mytool.git
+    
+    #ソースのダウンロード２（ソースを落としてやる）
     cd ~/
     curl -L -O https://github.com/tkawai9999/mytool/archive/master.zip
     unzip master.zip
     mv mytool-master /var/git/mytool
-     
+    
+    #ソースのダウンロード３(fork)
+    git hub画面でmytoolのリボジトリを表示しforkボタンで自アカウントに複製、後はダウンロード１と同じ
+    
+    #インストール
     cd /var/git/mytool
     php composer.phar update
     ※git hubのエラーの場合は、githubアカウントがあれば、出力されているURLにアクセス、トークンを発行・設定することで続行可能

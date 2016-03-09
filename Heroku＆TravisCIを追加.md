@@ -1,5 +1,5 @@
 
-# heroku環境設定
+## heroku環境設定
 
 * サインアップ
 https://www.heroku.com/ にアクセスし、sign up for freeボタン押す
@@ -54,9 +54,9 @@ heroku
 heroku version
 </pre>
 
-# herokuへのデプロイ
+## herokuへのデプロイ
 
- [[MyToolセットアップ]]で動く環境がある事
+前提：[[MyToolセットアップ]]で動く環境がある事
 
 <pre>
 # heroku用のブランチをきる
@@ -96,3 +96,39 @@ heroku run "php oil refine InitUser"
 https://アプリ/
 
 </pre>
+
+## travisCI準備
+
+* アカウントの作成(要GitHubアカウント）
+https://travis-ci.org/
+でAuthorize application
+
+* Travis CIへのリポジトリ登録
+TravisCI画面のaccountsで、対象のリポジトリを指定する
+
+
+## travisCIでテスト
+
+<pre>
+# travisCI用のブランチをきる
+git checkout -b travis_try
+
+# travis.ymlの修正
+vi .travis.yml
+mailaddressの部分を自分のアドレスに変更
+
+# DB接続部分の修正
+vi fuel/app/config/test/db.php
+→userはroot,パスワード未指定に変更
+
+# 修正をコミット
+
+# git hubにpush
+git push origin travisci_try
+
+# 結果確認
+TravisCI画面でテストの状況、結果結果確認が可能。また指定アドレスにメールも飛ぶ
+</pre>
+
+
+

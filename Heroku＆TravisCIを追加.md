@@ -56,23 +56,26 @@ heroku version
 
 # herokuへのデプロイ
 
+ [[MyToolセットアップ]]で動く環境がある事
 
-#heroku用のブランチをきる（以下は例）
-git checkout -b heroku_test
+<pre>
+# heroku用のブランチをきる
+git checkout -b heroku_try
 
-#ログインユーザを修正してコミット（パスワードは記載しないこと）
+# ログインユーザを修正してコミット（パスワードは記載しないこと）
 vi fuel/app/tasks/inituser.php
 →作成したいユーザを編集する（group=100は管理者、group=1は一般ユーザ）。
 
-vi .gitignore　＝＞これは「いらないかも）
+vi .gitignore
 #/composer.lock
 
+# コミット
 
-#herokuの環境設定
+# herokuの環境設定
 heroku config:set FUEL_ENV=staging
 heroku config →確認
 
-#herokuアプリ作成
+# herokuアプリ作成
 heroku create
 
 #cleardbを作成
@@ -80,7 +83,8 @@ heroku addons:add cleardb:ignite
 heroku config
 
 #アプリをデプロイ
-git push heroku heroku_test:master
+git push heroku heroku_try:master
+
 
 #clerDBにテーブル等作成
 heroku run "php oil refine migrate"
@@ -88,12 +92,7 @@ heroku run "php oil refine migrate --packages=auth"
 heroku run "php oil refine seed"
 heroku run "php oil refine InitUser"
 
-
 #表示確認
-https://stark-inlet-12863.herokuapp.com/
+https://アプリ/
 
-#herokuログ確認
-heroku logs
-
-
-
+</pre>

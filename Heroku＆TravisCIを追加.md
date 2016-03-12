@@ -150,10 +150,8 @@ deploy:
     secure: 上記APIトークン
   app: アプリ名
   on:
-    branch: travisci_try  ← branchを指定した場合
+    branch: heroku_try  ← 対象のbranchを指定 
 # 修正をコミット
 # git hubにpush
-git push origin travisci_try
-</pre>
-
+git push origin heroku_try
 </pre>

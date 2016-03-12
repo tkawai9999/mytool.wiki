@@ -140,7 +140,7 @@ TravisCI画面でテストの状況、結果確認が可能。また指定アド
 heroku auth:token
 を実行、APIトークンが出力されるので控えておく
 
-* 修正しpush(api直書きはよくないが代替方法は不明）
+* 修正
 <pre>
 vi .travis.yaml
 以下追加し、git にpush
@@ -151,7 +151,9 @@ deploy:
   app: アプリ名
   on:
     branch: heroku_try  ← 対象のbranchを指定 
-# 修正をコミット
-# git hubにpush
+</pre>
+
+* gitにpush(deployしない場合ネスト空白が必要かも（git hubのwikiだと消えているので）
+<pre>
 git push origin heroku_try
 </pre>

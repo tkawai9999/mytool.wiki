@@ -73,10 +73,10 @@ vi .gitignore
 
 # herokuアプリ作成
 heroku create
+→表示されるアプリ名などの情報はおさえておく
 
 #cleardbを作成
 heroku addons:add cleardb:ignite
-heroku config
 
 # herokuの環境設定
 heroku config:set FUEL_ENV=staging
@@ -111,9 +111,6 @@ TravisCI画面のaccountsで、対象のリポジトリを指定する
 ## travisCIでテスト
 
 <pre>
-# travisCI用のブランチをきる
-git checkout -b travis_try
-
 # travis.ymlの修正
 vi .travis.yml
 mailaddressの部分を自分のアドレスに変更
@@ -122,13 +119,19 @@ mailaddressの部分を自分のアドレスに変更
 vi fuel/app/config/test/db.php
 →userはroot,パスワード未指定に変更
 
+vi .gitignore
+#fuel/app/config/test/db.php　→コメントアウト
+
+vi fuel/app/tests/model/todo.php
+→saveData_ng1のテストをコメントアウト（travisCIのDBだと結果が異なるため）
+
 # 修正をコミット
 
 # git hubにpush
-git push origin travisci_try
+git push origin heroku_try
 
 # 結果確認
-TravisCI画面でテストの状況、結果結果確認が可能。また指定アドレスにメールも飛ぶ
+TravisCI画面でテストの状況、結果確認が可能。また指定アドレスにメールも飛ぶ
 </pre>
 
 ## travisCIでテスト後にherokuにpush

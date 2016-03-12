@@ -71,16 +71,17 @@ vi .gitignore
 
 # コミット
 
-# herokuの環境設定
-heroku config:set FUEL_ENV=staging
-heroku config →確認
-
 # herokuアプリ作成
 heroku create
 
 #cleardbを作成
 heroku addons:add cleardb:ignite
 heroku config
+
+# herokuの環境設定
+heroku config:set FUEL_ENV=staging
+heroku config →確認
+
 
 #アプリをデプロイ
 git push heroku heroku_try:master
